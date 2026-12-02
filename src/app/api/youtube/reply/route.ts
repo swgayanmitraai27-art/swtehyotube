@@ -25,8 +25,9 @@ export async function POST(req: NextRequest) {
 
     const userData = userDoc.data() || {};
     const currentCredits = userData.credits ?? 0;
+    const isUnlimited = Boolean(userData.unlimitedCredits || userData.plan === 'custom_bulk');
 
-    if (currentCredits <= 0) {
+    if (!isUnlimited && currentCredits <= 0) {
       return NextResponse.json(
         { error: 'Insufficient credits. Please upgrade your plan or top up credits.' },
         { status: 402 }
@@ -43,11 +44,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Atomically deduct 1 credit and log the reply
-    await userRef.update({
-      credits: admin.firestore.FieldValue.increment(-1),
-      updatedAt: Date.now(),
-    });
+    // 3. Atomically deduct 1 credit (unless unlimited) and log the reply
+    if (!isUnlimited) {
+      await userRef.update({
+        credits: admin.firestore.FieldValue.increment(-1),
+        updatedAt: Date.now(),
+      });
+    }
 
     const replyLog = {
       commentId,
@@ -70,7 +73,8 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      remainingCredits: currentCredits - 1,
+      remainingCredits: isUnlimited ? currentCredits : currentCredits - 1,
+      unlimitedCredits: isUnlimited,
       replyId: replyResult.commentId,
       message: 'Reply posted to YouTube successfully! 🎉',
     });

@@ -19,6 +19,7 @@ export interface UserProfile {
   channelThumbnail?: string;
   subscriberCount?: number;
   credits: number;
+  unlimitedCredits?: boolean;
   plan: PlanType;
   billingCycle?: BillingCycle;
   planExpiresAt?: number;

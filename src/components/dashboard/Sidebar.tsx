@@ -21,6 +21,8 @@ export default function Sidebar() {
   const pathname = usePathname();
   const { profile } = useAuth();
 
+  const isUnlimited = Boolean(profile?.unlimitedCredits || profile?.plan === 'custom_bulk');
+
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
     { name: 'Auto Video Scheduler', href: '/dashboard/scheduler', icon: CalendarClock, badge: 'NEW' },
@@ -28,7 +30,7 @@ export default function Sidebar() {
     { name: 'Live Comments', href: '/dashboard/comments', icon: MessageSquareReply, badge: 'Copilot' },
     { name: 'Auto-Pilot Rules', href: '/dashboard/auto-pilot', icon: Bot, badge: profile?.autoPilotEnabled ? 'ON' : 'OFF' },
     { name: 'AI Persona & Tone', href: '/dashboard/settings', icon: Sliders },
-    { name: 'Billing & Credits', href: '/dashboard/billing', icon: CreditCard, badge: `${profile?.credits ?? 0} cr` },
+    { name: 'Billing & Credits', href: '/dashboard/billing', icon: CreditCard, badge: isUnlimited ? '∞' : `${profile?.credits ?? 0} cr` },
   ];
 
   return (
@@ -120,12 +122,14 @@ export default function Sidebar() {
             <Zap className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
             {profile?.plan === 'growth' || profile?.plan === 'premium' ? 'Growth Plan' : profile?.plan === 'starter' ? 'Starter Plan' : profile?.plan === 'pro' || profile?.plan === 'enterprise' ? 'Pro Plan' : profile?.plan === 'custom_bulk' ? 'VIP Enterprise' : '🎁 7-Day Free Trial'}
           </span>
-          <span className="text-[10px] text-zinc-500">{profile?.credits || 0} Credits Left</span>
+          <span className="text-[10px] text-zinc-500">
+            {isUnlimited ? '∞ Unlimited' : `${profile?.credits || 0} Credits Left`}
+          </span>
         </div>
         <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden mb-3">
           <div
             className="bg-rose-500 h-full rounded-full transition-all duration-500"
-            style={{ width: `${Math.min(100, ((profile?.credits || 0) / 500) * 100)}%` }}
+            style={{ width: `${isUnlimited ? 100 : Math.min(100, ((profile?.credits || 0) / 500) * 100)}%` }}
           />
         </div>
         <Link

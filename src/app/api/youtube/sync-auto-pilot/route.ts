@@ -30,8 +30,9 @@ export async function GET(req: NextRequest) {
       const userId = userDoc.id;
       const userData = userDoc.data();
       let credits = userData.credits || 0;
+      const isUnlimited = Boolean(userData.unlimitedCredits || userData.plan === 'custom_bulk');
 
-      if (credits <= 0 || !userData.channelId) {
+      if ((!isUnlimited && credits <= 0) || !userData.channelId) {
         continue;
       }
 
@@ -57,7 +58,7 @@ export async function GET(req: NextRequest) {
       let userRepliesCount = 0;
 
       for (const comment of comments) {
-        if (credits <= 0) break;
+        if (!isUnlimited && credits <= 0) break;
         if (comment.isReplied) continue;
 
         // Check if already processed in replies subcollection
@@ -149,14 +150,15 @@ export async function GET(req: NextRequest) {
           const postRes = await postYouTubeReply(userId, comment.id, aiReplyText);
 
           if (postRes.success) {
-            credits -= 1;
             userRepliesCount += 1;
 
-            // Deduct credit
-            await userDoc.ref.update({
-              credits: admin.firestore.FieldValue.increment(-1),
-              updatedAt: Date.now(),
-            });
+            if (!isUnlimited) {
+              credits -= 1;
+              await userDoc.ref.update({
+                credits: admin.firestore.FieldValue.increment(-1),
+                updatedAt: Date.now(),
+              });
+            }
 
             // Record successful log
             await adminDb

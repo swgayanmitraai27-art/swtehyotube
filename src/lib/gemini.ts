@@ -453,6 +453,10 @@ export async function generateVideoUploadMetadata(params: {
   persona?: CreatorPersonaConfig;
   isShort?: boolean;
   language?: string;
+  channelAbout?: string;
+  channelNiche?: string;
+  appLink?: string;
+  websiteLink?: string;
   extraInstructions?: string;
   fixedFooter?: string;
 }): Promise<GeneratedVideoMetadata> {
@@ -460,26 +464,39 @@ export async function generateVideoUploadMetadata(params: {
   const cleanTopic = params.topicHint || params.fileName.replace(/\.[^.]+$/, '');
   const langLabel = params.language || persona.languageMode || 'hinglish';
   const dayLabel = params.dayNumber ? `Day ${params.dayNumber}` : '';
+
+  const effectiveCategory = params.channelNiche?.trim() || persona.category || 'general';
+  const effectiveBio = params.channelAbout?.trim() || persona.personaBio || '';
+  const effectiveAppLink = params.appLink !== undefined ? params.appLink.trim() : (persona.appDownloadLink || '');
+  const effectiveWebsiteLink =
+    params.websiteLink !== undefined ? params.websiteLink.trim() : (persona.courseOrWebsiteLink || '');
+
   const footerParts = [
+    effectiveAppLink ? `📲 Download Our Official App: ${effectiveAppLink}` : '',
+    effectiveWebsiteLink ? `🌐 Website / Course Link: ${effectiveWebsiteLink}` : '',
     params.fixedFooter?.trim(),
-    persona.appDownloadLink ? `App Link: ${persona.appDownloadLink}` : '',
-    persona.courseOrWebsiteLink ? `Website / Course: ${persona.courseOrWebsiteLink}` : '',
   ].filter(Boolean);
 
-  const prompt = `You are a top YouTube SEO & Content Strategist for the channel "${persona.channelName || 'Creator Channel'}" (Category: ${persona.category || 'general'}).
+  const prompt = `You are a top YouTube SEO & Shorts Growth Strategist for the channel "${persona.channelName || 'Creator Channel'}".
 Generate a high-CTR YouTube Title, engaging Caption/Description with hashtags, and SEO Tags for this upcoming scheduled video.
+
+CHANNEL PROFILE (USE THIS TO MATCH THE BRAND & AUDIENCE):
+- Channel Category / Niche: ${effectiveCategory}
+${effectiveBio ? `- About Channel: ${effectiveBio}` : ''}
+${effectiveAppLink ? `- Official App Link available to mention in CTA: ${effectiveAppLink}` : ''}
+${effectiveWebsiteLink ? `- Official Website / Course Link available to mention in CTA: ${effectiveWebsiteLink}` : ''}
 
 VIDEO DETAILS:
 - File Name: ${params.fileName}
 - Day Number in Series: ${dayLabel || 'N/A'}
 - Topic / Hint: ${cleanTopic}
-- Format: ${params.isShort ? 'YouTube Short (vertical < 3 min video, include #Shorts)' : 'Standard YouTube Video'}
+- Format: ${params.isShort ? 'YouTube Short (vertical short video < 3 min, MUST include #Shorts)' : 'Standard YouTube Video'}
 - Language Style: ${langLabel}
 ${params.extraInstructions ? `- Creator Extra Instructions: ${params.extraInstructions}` : ''}
 
 RULES:
-1. Title MUST be under 95 characters, catchy, natural, and click-worthy (if Day Number exists, naturally include "${dayLabel}" or weave the series hook cleanly).${params.isShort ? ' Include #Shorts at the end of the title if it fits under 95 chars.' : ''}
-2. Description/Caption MUST be engaging, written in ${langLabel}, include a strong opening hook, 2-3 short lines explaining what viewers will learn/enjoy, a call-to-action (like, share, subscribe), and 5-8 relevant hashtags at the bottom.
+1. Title MUST be under 95 characters, catchy, natural, tailored to the channel's niche/about info, and click-worthy (if Day Number exists, naturally include "${dayLabel}" or weave the series hook cleanly).${params.isShort ? ' Include #Shorts at the end of the title if it fits under 95 chars.' : ''}
+2. Description/Caption MUST be engaging, written in ${langLabel}, aligned with the channel's bio & category, include a strong opening hook, 2-3 short lines explaining the video, a call-to-action (like, share, subscribe${effectiveAppLink ? ', download our app from the link below' : ''}), and 6-10 relevant hashtags (including #Shorts if it is a Short) at the bottom. (Do NOT invent fake URLs — the app/website links will be appended automatically below your text.)
 3. Tags MUST be an array of 8-12 concise SEO keywords (no # symbol in tags).
 4. Respond ONLY with valid JSON in this exact structure:
 {

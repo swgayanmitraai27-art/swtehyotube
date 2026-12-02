@@ -20,8 +20,12 @@ export async function POST(req: NextRequest) {
     const {
       uid,
       videos,
-      isShort = false,
+      isShort = true,
       language = '',
+      channelAbout = '',
+      channelNiche = '',
+      appLink,
+      websiteLink,
       extraInstructions = '',
       fixedFooter = '',
     } = body as {
@@ -29,6 +33,10 @@ export async function POST(req: NextRequest) {
       videos: VideoInputItem[];
       isShort?: boolean;
       language?: string;
+      channelAbout?: string;
+      channelNiche?: string;
+      appLink?: string;
+      websiteLink?: string;
       extraInstructions?: string;
       fixedFooter?: string;
     };
@@ -73,6 +81,10 @@ export async function POST(req: NextRequest) {
             persona,
             isShort,
             language: language || persona.languageMode,
+            channelAbout,
+            channelNiche,
+            appLink,
+            websiteLink,
             extraInstructions,
             fixedFooter,
           });

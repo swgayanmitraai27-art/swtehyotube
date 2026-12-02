@@ -60,8 +60,12 @@ export default function Topbar() {
         >
           <Sparkles className="w-3.5 h-3.5 text-amber-400 group-hover:scale-110 transition-transform" />
           <div className="text-left">
-            <span className="text-xs font-bold text-zinc-100">{profile?.credits ?? 0}</span>
-            <span className="text-[10px] text-zinc-400 ml-1">Credits</span>
+            <span className="text-xs font-bold text-zinc-100">
+              {profile?.unlimitedCredits || profile?.plan === 'custom_bulk' ? '∞' : (profile?.credits ?? 0)}
+            </span>
+            <span className="text-[10px] text-zinc-400 ml-1">
+              {profile?.unlimitedCredits || profile?.plan === 'custom_bulk' ? 'Unlimited' : 'Credits'}
+            </span>
           </div>
           <div className="w-5 h-5 rounded-full bg-rose-500/10 text-rose-400 flex items-center justify-center ml-1">
             <Plus className="w-3 h-3" />

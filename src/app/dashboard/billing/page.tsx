@@ -21,18 +21,51 @@ import {
   PhoneCall,
   Video,
   MessageSquare,
-  QrCode
+  QrCode,
+  KeyRound,
+  AlertCircle
 } from 'lucide-react';
 
 export default function BillingPage() {
-  const { profile } = useAuth();
+  const { user, profile, refreshProfile } = useAuth();
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedPlanId, setSelectedPlanId] = useState('growth');
   const [billingCycle, setBillingCycle] = useState<BillingCycle>('monthly');
+  const [redeemCode, setRedeemCode] = useState('');
+  const [redeemLoading, setRedeemLoading] = useState(false);
+  const [redeemFeedback, setRedeemFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  const isUnlimited = Boolean(profile?.unlimitedCredits || profile?.plan === 'custom_bulk');
 
   const openCheckout = (planId: string) => {
     setSelectedPlanId(planId);
     setModalOpen(true);
+  };
+
+  const handleRedeemCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user?.uid || !redeemCode.trim()) return;
+    setRedeemLoading(true);
+    setRedeemFeedback(null);
+    try {
+      const res = await fetch('/api/user/redeem-code', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ uid: user.uid, code: redeemCode.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) {
+        setRedeemFeedback({ type: 'error', text: data.error || 'Invalid redeem code.' });
+      } else {
+        setRedeemFeedback({ type: 'success', text: data.message || 'Unlimited Credits activated!' });
+        setRedeemCode('');
+        await refreshProfile();
+      }
+    } catch (err: any) {
+      setRedeemFeedback({ type: 'error', text: err?.message || 'Failed to redeem code.' });
+    } finally {
+      setRedeemLoading(false);
+    }
   };
 
   return (
@@ -53,11 +86,18 @@ export default function BillingPage() {
         <div>
           <span className="text-xs font-semibold text-zinc-400 block mb-1">Your Active Balance</span>
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl sm:text-4xl font-black text-white">{profile?.credits ?? 0}</span>
-            <span className="text-sm font-semibold text-rose-400">Available AI Reply Credits</span>
+            <span className="text-3xl sm:text-4xl font-black text-white">
+              {isUnlimited ? '∞ Unlimited' : (profile?.credits ?? 0)}
+            </span>
+            <span className="text-sm font-semibold text-rose-400">
+              {isUnlimited ? 'VIP Automation Active' : 'Available AI Reply Credits'}
+            </span>
           </div>
           <p className="text-xs text-zinc-400 mt-2">
-            Active Tier: <strong className="text-zinc-200 capitalize">{profile?.plan ? `${profile.plan} Plan` : 'Free Trial'}</strong>
+            Active Tier:{' '}
+            <strong className="text-zinc-200 capitalize">
+              {isUnlimited ? 'VIP Unlimited Plan' : profile?.plan ? `${profile.plan} Plan` : 'Free Trial'}
+            </strong>
           </p>
         </div>
 
@@ -68,6 +108,55 @@ export default function BillingPage() {
           <QrCode className="w-4 h-4" />
           Upgrade Plan / Pay with UPI
         </button>
+      </div>
+
+      {/* Redeem VIP / Unlimited Access Code */}
+      <div className="p-6 rounded-3xl bg-zinc-900/60 border border-zinc-800 space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+              <KeyRound className="w-4 h-4 text-amber-400" />
+              Have an Unlimited Access / VIP Redeem Code?
+            </h3>
+            <p className="text-xs text-zinc-400 mt-0.5">
+              Apna secret access code daal kar instant Unlimited AI Credits aur full channel automation unlock karein.
+            </p>
+          </div>
+        </div>
+
+        <form onSubmit={handleRedeemCode} className="flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            value={redeemCode}
+            onChange={(e) => setRedeemCode(e.target.value)}
+            placeholder="Enter access / promo code"
+            className="flex-1 bg-zinc-950 border border-zinc-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-rose-500"
+          />
+          <button
+            type="submit"
+            disabled={redeemLoading || !redeemCode.trim()}
+            className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-extrabold transition-colors disabled:opacity-50"
+          >
+            {redeemLoading ? 'Activating...' : 'Activate Unlimited'}
+          </button>
+        </form>
+
+        {redeemFeedback && (
+          <div
+            className={`p-3 rounded-xl border text-xs flex items-center gap-2 ${
+              redeemFeedback.type === 'success'
+                ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-300'
+                : 'bg-red-950/30 border-red-500/30 text-red-300'
+            }`}
+          >
+            {redeemFeedback.type === 'success' ? (
+              <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+            ) : (
+              <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+            )}
+            <span>{redeemFeedback.text}</span>
+          </div>
+        )}
       </div>
 
       {/* Monthly / Yearly Switch */}

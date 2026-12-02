@@ -47,11 +47,42 @@ export async function GET(req: NextRequest) {
       console.warn('Could not fetch scheduled_uploads history:', err);
     }
 
+    let personaDefaults: {
+      channelAbout: string;
+      channelNiche: string;
+      appLink: string;
+      websiteLink: string;
+      languageMode: string;
+    } = {
+      channelAbout: '',
+      channelNiche: 'edtech',
+      appLink: '',
+      websiteLink: '',
+      languageMode: 'hinglish',
+    };
+
+    try {
+      const personaDoc = await adminDb.collection('users').doc(uid).collection('settings').doc('persona').get();
+      if (personaDoc.exists) {
+        const p = personaDoc.data() || {};
+        personaDefaults = {
+          channelAbout: p.personaBio || '',
+          channelNiche: p.category || 'edtech',
+          appLink: p.appDownloadLink || '',
+          websiteLink: p.courseOrWebsiteLink || '',
+          languageMode: p.languageMode || 'hinglish',
+        };
+      }
+    } catch (err) {
+      console.warn('Could not fetch persona defaults for upload status:', err);
+    }
+
     return NextResponse.json({
       success: true,
       connected,
       hasUploadScope,
       uploadedHistory,
+      personaDefaults,
     });
   } catch (error: any) {
     console.error('Upload status check error:', error);

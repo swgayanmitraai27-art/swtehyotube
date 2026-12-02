@@ -132,12 +132,46 @@ export default function BulkSchedulerPage() {
   const [categoryId, setCategoryId] = useState<string>('27');
   const [aiLanguage, setAiLanguage] = useState<string>('hinglish');
   const [madeForKids, setMadeForKids] = useState<boolean>(false);
+  const [channelNiche, setChannelNiche] = useState<string>('edtech');
+  const [channelAbout, setChannelAbout] = useState<string>('');
+  const [appLink, setAppLink] = useState<string>('');
+  const [websiteLink, setWebsiteLink] = useState<string>('');
   const [extraInstructions, setExtraInstructions] = useState<string>('');
   const [fixedFooter, setFixedFooter] = useState<string>('');
 
   const [generatingAI, setGeneratingAI] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const [bannerMsg, setBannerMsg] = useState<{ type: 'info' | 'success' | 'error'; text: string } | null>(null);
+
+  // Restore saved scheduler channel context from localStorage
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('swomniverse_scheduler_profile_v1');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed.channelNiche) setChannelNiche(parsed.channelNiche);
+        if (parsed.channelAbout) setChannelAbout(parsed.channelAbout);
+        if (parsed.appLink) setAppLink(parsed.appLink);
+        if (parsed.websiteLink) setWebsiteLink(parsed.websiteLink);
+        if (parsed.aiLanguage) setAiLanguage(parsed.aiLanguage);
+        if (parsed.fixedFooter) setFixedFooter(parsed.fixedFooter);
+      }
+    } catch {
+      // ignore localStorage error
+    }
+  }, []);
+
+  // Persist scheduler channel context locally so user doesn't have to retype every day
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        'swomniverse_scheduler_profile_v1',
+        JSON.stringify({ channelNiche, channelAbout, appLink, websiteLink, aiLanguage, fixedFooter })
+      );
+    } catch {
+      // ignore localStorage error
+    }
+  }, [channelNiche, channelAbout, appLink, websiteLink, aiLanguage, fixedFooter]);
 
   const loadUploadStatus = async () => {
     if (!user?.uid) return;
@@ -148,6 +182,15 @@ export default function BulkSchedulerPage() {
       if (data.success) {
         setHasUploadScope(Boolean(data.hasUploadScope));
         setUploadedHistory(Array.isArray(data.uploadedHistory) ? data.uploadedHistory : []);
+        if (data.personaDefaults) {
+          setChannelAbout((prev) => prev || data.personaDefaults.channelAbout || '');
+          setChannelNiche((prev) => prev || data.personaDefaults.channelNiche || 'edtech');
+          setAppLink((prev) => prev || data.personaDefaults.appLink || '');
+          setWebsiteLink((prev) => prev || data.personaDefaults.websiteLink || '');
+          if (data.personaDefaults.languageMode) {
+            setAiLanguage((prev) => prev || data.personaDefaults.languageMode);
+          }
+        }
       }
     } catch (err) {
       console.error('Failed to check upload status:', err);
@@ -242,7 +285,14 @@ export default function BulkSchedulerPage() {
         topicHint,
         selected: !prev,
         title: prev?.title || defaultTitle,
-        description: `${topicHint}\n\nLike, Share & Subscribe! ${isShort ? '#Shorts' : ''}`.trim(),
+        description: [
+          `${topicHint}\n\nLike, Share & Subscribe! ${isShort ? '#Shorts' : ''}`.trim(),
+          appLink.trim() ? `📲 Download Our App: ${appLink.trim()}` : '',
+          websiteLink.trim() ? `🌐 Website / Course: ${websiteLink.trim()}` : '',
+          fixedFooter.trim(),
+        ]
+          .filter(Boolean)
+          .join('\n\n'),
         tags: [topicHint, profile?.channelTitle || '', isShort ? 'Shorts' : ''].filter(Boolean).join(', '),
         status: prev ? 'already_uploaded' : 'pending',
         progress: prev ? 100 : 0,
@@ -303,6 +353,10 @@ export default function BulkSchedulerPage() {
             })),
             isShort,
             language: aiLanguage,
+            channelAbout,
+            channelNiche,
+            appLink,
+            websiteLink,
             extraInstructions,
             fixedFooter,
           }),
@@ -647,11 +701,83 @@ export default function BulkSchedulerPage() {
         <div className="flex items-center justify-between flex-wrap gap-2">
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
             <Clock className="w-4 h-4 text-rose-400" />
-            Schedule &amp; AI Caption Settings
+            Channel Context, Shorts &amp; Schedule Settings
           </h2>
-          <span className="text-[11px] text-zinc-400">
-            Example: Batch = 7 uploads today → YouTube par roz 1 video automatically public hoga
+          <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-300">
+            {isShort ? '📱 YouTube Shorts Mode (#Shorts Auto-Enabled)' : '🎬 Standard Video Mode'}
           </span>
+        </div>
+
+        {/* Channel About, Category & App Link Block */}
+        <div className="p-4 rounded-2xl bg-zinc-950/70 border border-zinc-800 space-y-4 text-xs">
+          <div className="flex items-center justify-between flex-wrap gap-2">
+            <h3 className="text-xs font-bold text-amber-300 flex items-center gap-1.5 uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" />
+              Channel ke Bare Mein &amp; Links (AI Title + Caption Isi Se Likhega)
+            </h3>
+            <span className="text-[11px] text-zinc-400">Auto-saved in browser</span>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label className="block text-zinc-300 font-semibold mb-1.5">Channel Category / Niche</label>
+              <select
+                value={channelNiche}
+                onChange={(e) => setChannelNiche(e.target.value)}
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-rose-500"
+              >
+                <option value="edtech">Education / Coaching / Study</option>
+                <option value="tech">Tech, Coding &amp; AI Tools</option>
+                <option value="motivation">Motivation &amp; Self-Growth</option>
+                <option value="finance">Finance, Business &amp; Earning</option>
+                <option value="gaming">Gaming &amp; Esports</option>
+                <option value="entertainment">Entertainment / Comedy</option>
+                <option value="vlog_lifestyle">Daily Vlogs &amp; Lifestyle</option>
+                <option value="news_facts">Facts, GK &amp; Current Affairs</option>
+                <option value="health_fitness">Health, Yoga &amp; Fitness</option>
+                <option value="bhakti_spiritual">Devotional / Spiritual</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-zinc-300 font-semibold mb-1.5">
+                App Download Link (Play Store / App URL)
+              </label>
+              <input
+                type="url"
+                value={appLink}
+                onChange={(e) => setAppLink(e.target.value)}
+                placeholder="https://play.google.com/store/apps/details?id=..."
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-zinc-300 font-semibold mb-1.5">
+                Website / Course / Telegram Link
+              </label>
+              <input
+                type="url"
+                value={websiteLink}
+                onChange={(e) => setWebsiteLink(e.target.value)}
+                placeholder="https://swgayanbhumi.in or https://t.me/..."
+                className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-zinc-300 font-semibold mb-1.5">
+              Apne Channel ke Bare Mein Likhein (About Channel — AI Title &amp; Description Isi Base Par Banayega)
+            </label>
+            <textarea
+              rows={2}
+              value={channelAbout}
+              onChange={(e) => setChannelAbout(e.target.value)}
+              placeholder="e.g. Hamara channel students ko daily 1-minute Shorts me Math tricks, GK aur competitive exam preparation karata hai. Audience ko app download karne aur comment me doubt puchne ke liye motivate karein."
+              className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-3 py-2 text-white placeholder-zinc-600 focus:outline-none focus:border-rose-500"
+            />
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
