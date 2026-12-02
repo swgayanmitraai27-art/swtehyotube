@@ -1,11 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import { FileText, ArrowLeft, ShieldCheck, Lock, ExternalLink } from 'lucide-react';
+import Footer from '@/components/Footer';
+import { COMPANY_INFO } from '@/lib/constants';
+import { FileText, ArrowLeft, ShieldCheck } from 'lucide-react';
 
 export const metadata = {
-  title: 'Terms of Service | SW Tech AutoReply (SW Gyanbhumi)',
-  description: 'Terms of Service and User Agreement for SW Tech YouTube AutoReply.',
+  title: 'Terms of Service | SW OmniVerse',
+  description: 'Terms of Service and User Agreement for SW OmniVerse.',
 };
 
 export default function TermsOfServicePage() {
@@ -28,7 +30,7 @@ export default function TermsOfServicePage() {
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-black text-white">Terms of Service</h1>
-              <p className="text-xs text-zinc-400 mt-0.5">Last Updated: September 22, 2026 • SW Tech Solution (swgayanbhumi.in)</p>
+              <p className="text-xs text-zinc-400 mt-0.5">Last Updated: December 2, 2026 • {COMPANY_INFO.name} (swgayanbhumi.in)</p>
             </div>
           </div>
 
@@ -40,7 +42,7 @@ export default function TermsOfServicePage() {
                 1. YouTube API Services Terms of Service
               </h2>
               <p className="text-xs text-zinc-200 leading-relaxed mb-2">
-                <strong>SW Tech AutoReply uses YouTube API Services.</strong> By accessing, subscribing to, or using our application, you explicitly acknowledge and agree to be bound by the{' '}
+                <strong>SW OmniVerse uses YouTube API Services.</strong> By accessing, subscribing to, or using our application, you explicitly acknowledge and agree to be bound by the{' '}
                 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" className="text-rose-400 underline font-bold">
                   YouTube Terms of Service (https://www.youtube.com/t/terms)
                 </a>{' '}
@@ -60,14 +62,14 @@ export default function TermsOfServicePage() {
             <section>
               <h2 className="text-lg font-bold text-white mb-2">2. Agreement to Terms</h2>
               <p>
-                By accessing or using <strong>SW Tech AutoReply</strong> (accessible at <Link href="https://swgayanbhumi.in" className="text-rose-400 underline">swgayanbhumi.in</Link>), you agree to be bound by these Terms of Service, our Privacy Policy, and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using this platform.
+                By accessing or using <strong>{COMPANY_INFO.name}</strong> (accessible at <Link href="https://swgayanbhumi.in" className="text-rose-400 underline">swgayanbhumi.in</Link>), you agree to be bound by these Terms of Service, our Privacy Policy, and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using this platform.
               </p>
             </section>
 
             <section>
               <h2 className="text-lg font-bold text-white mb-2">3. Description of Service</h2>
               <p>
-                SW Tech AutoReply is a SaaS tool designed for YouTube creators to manage, analyze sentiment, and automate comment replies using Google Generative AI in strict compliance with YouTube Data API v3 terms and Developer Policies.
+                {COMPANY_INFO.description} Our platform provides SaaS tools, mobile applications, and creator automation software in strict compliance with applicable platform terms and developer policies.
               </p>
             </section>
 
@@ -93,14 +95,14 @@ export default function TermsOfServicePage() {
               <h2 className="text-lg font-bold text-white mb-2">6. YouTube API Data Handling &amp; Retention</h2>
               <ul className="list-disc pl-5 space-y-1.5 text-zinc-300">
                 <li>YouTube API data is fetched in real-time during active sessions and cached for a maximum of 30 days in strict accordance with YouTube Developer Policies (Section III.E.4b).</li>
-                <li>Users can request complete data deletion at any time by emailing <strong className="text-white">swgayanmitraai27@gmail.com</strong>. Data will be completely purged within 48 hours.</li>
+                <li>Users can request complete data deletion at any time by emailing <strong className="text-white">{COMPANY_INFO.email}</strong>. Data will be completely purged within 48 hours.</li>
               </ul>
             </section>
 
             <section>
               <h2 className="text-lg font-bold text-white mb-2">7. Limitation of Liability</h2>
               <p>
-                SW Tech Solution will not be liable for any indirect, incidental, or consequential damages arising from the use or inability to use the platform.
+                {COMPANY_INFO.name} will not be liable for any indirect, incidental, or consequential damages arising from the use or inability to use the platform.
               </p>
             </section>
 
@@ -108,19 +110,18 @@ export default function TermsOfServicePage() {
               <h2 className="text-lg font-bold text-white mb-2">8. Contact Information</h2>
               <p>If you have any questions regarding these Terms, contact us at:</p>
               <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 text-xs space-y-1">
-                <p><strong className="text-white">Company:</strong> SW Tech Solution</p>
+                <p><strong className="text-white">Company Name:</strong> {COMPANY_INFO.name}</p>
+                <p><strong className="text-white">Address:</strong> {COMPANY_INFO.address}</p>
                 <p><strong className="text-white">Website:</strong> <Link href="https://swgayanbhumi.in" className="text-rose-400">https://swgayanbhumi.in</Link></p>
-                <p><strong className="text-white">Email:</strong> swgayanmitraai27@gmail.com</p>
-                <p><strong className="text-white">Phone / WhatsApp:</strong> +91 8303994616</p>
+                <p><strong className="text-white">Email:</strong> <a href={COMPANY_INFO.emailHref} className="text-rose-400">{COMPANY_INFO.email}</a></p>
+                <p><strong className="text-white">Phone:</strong> <a href={COMPANY_INFO.phoneHref} className="text-rose-400">{COMPANY_INFO.phone}</a></p>
               </div>
             </section>
           </div>
         </div>
       </main>
 
-      <footer className="border-t border-zinc-900 bg-zinc-950 py-6 text-center text-xs text-zinc-500">
-        © {new Date().getFullYear()} SW Tech Solution. All rights reserved. • <Link href="/privacy" className="hover:text-zinc-300">Privacy Policy</Link> • <Link href="/terms" className="hover:text-zinc-300">Terms of Service</Link>
-      </footer>
+      <Footer />
     </div>
   );
 }

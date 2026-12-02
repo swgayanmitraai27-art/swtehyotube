@@ -14,32 +14,30 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://swgayanbhumi.in'),
   title: {
-    default: 'SW Tech Solution — #1 YouTube AI Auto-Reply, Auto-Mention & Comment Automation Tool',
-    template: '%s | SW Tech Solution — YouTube AI Automation',
+    default: 'SW OmniVerse — Software & Mobile Application Development Company',
+    template: '%s | SW OmniVerse',
   },
   description:
-    'Automate 100% natural YouTube comment replies, @mentions, app download links, and toxic comment auto-deletion with Google Gemma 4 31B AI. Specially designed for Indian creators & EdTech coaching institutes.',
+    'SW OmniVerse is a software and mobile application development company building modern mobile apps, cloud software, and AI-powered creator automation tools.',
   keywords: [
+    'SW OmniVerse',
+    'Software Development Company',
+    'Mobile Application Development Company',
     'YouTube AI Auto Reply',
     'YouTube AI Comment Responder',
     'Auto reply to YouTube comments AI',
     'YouTube Auto Comment Mention tool',
-    'YouTube comment bot AI India',
     'Hinglish AI YouTube reply tool',
     'Google Gemma 4 AI YouTube automation',
     'YouTube toxic comment auto delete tool',
     'EdTech YouTube comment manager',
-    'YouTube comment marketing automation',
-    'SW Tech Solution',
     'swgayanbhumi',
-    'YouTube quota optimization BYOK',
-    'YouTube channel growth AI bot',
   ],
-  authors: [{ name: 'SW Tech Solution Team', url: 'https://swgayanbhumi.in' }],
-  creator: 'SW Tech Solution',
-  publisher: 'SW Tech Solution',
-  applicationName: 'SW Tech Solution YouTube AI Studio',
-  category: 'Technology & Productivity',
+  authors: [{ name: 'SW OmniVerse Team', url: 'https://swgayanbhumi.in' }],
+  creator: 'SW OmniVerse',
+  publisher: 'SW OmniVerse',
+  applicationName: 'SW OmniVerse',
+  category: 'Technology & Software Development',
   robots: {
     index: true,
     follow: true,
@@ -55,11 +53,11 @@ export const metadata: Metadata = {
     canonical: 'https://swgayanbhumi.in',
   },
   openGraph: {
-    title: 'SW Tech Solution — #1 YouTube AI Auto-Reply & Comment Mention Automation',
+    title: 'SW OmniVerse — Software & Mobile Application Development Company',
     description:
-      'Boost YouTube engagement 10x with Google Gemma 4 31B AI. Automatically reply in natural Hinglish, tag students with @mentions, promote your app & clean abusive comments 24/7.',
+      'SW OmniVerse is a software and mobile application development company building mobile applications, cloud platforms, and AI-powered creator tools.',
     url: 'https://swgayanbhumi.in',
-    siteName: 'SW Tech Solution',
+    siteName: 'SW OmniVerse',
     locale: 'en_IN',
     type: 'website',
     images: [
@@ -67,15 +65,15 @@ export const metadata: Metadata = {
         url: 'https://swgayanbhumi.in/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'SW Tech Solution YouTube AI Auto-Reply Tool',
+        alt: 'SW OmniVerse — Software & Mobile Application Development Company',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SW Tech Solution — YouTube AI Auto-Reply & Mention Automation',
+    title: 'SW OmniVerse — Software & Mobile Application Development Company',
     description:
-      'Automate YouTube comment replies, app promotions, and toxic comment cleaning with Google Gemma 4 31B AI.',
+      'SW OmniVerse is a software and mobile application development company building mobile apps and AI automation software.',
     images: ['https://swgayanbhumi.in/og-image.png'],
   },
   icons: {
@@ -103,8 +101,8 @@ export default function RootLayout({
     '@graph': [
       {
         '@type': 'SoftwareApplication',
-        name: 'SW Tech Solution — YouTube AI Auto-Reply Tool',
-        operatingSystem: 'All Web Browsers',
+        name: 'SW OmniVerse — Software & AI Automation Platform',
+        operatingSystem: 'All Web Browsers, Android',
         applicationCategory: 'BusinessApplication',
         aggregateRating: {
           '@type': 'AggregateRating',
@@ -119,16 +117,29 @@ export default function RootLayout({
           availability: 'https://schema.org/InStock',
         },
         description:
-          '1-Click automated 140+ language AI comment replies & mentions for YouTube Creators. Powered by Google Gemma 4 31B IT Thinking AI.',
+          'SW OmniVerse is a software and mobile application development company building mobile applications and AI-powered creator automation tools.',
         url: 'https://swgayanbhumi.in',
       },
       {
         '@type': 'Organization',
-        name: 'SW Tech Solution',
+        name: 'SW OmniVerse',
+        description: 'SW OmniVerse is a software and mobile application development company.',
         url: 'https://swgayanbhumi.in',
         logo: 'https://swgayanbhumi.in/logo.png',
+        email: 'SAMSHERMAURYA9935@GMAIL.COM',
+        telephone: '+91-9935259374',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: '85, AMA DARVESHPUR, RAMNAGAR',
+          addressLocality: 'AMBEDKAR NAGAR',
+          addressRegion: 'UTTAR PRADESH',
+          postalCode: '224181',
+          addressCountry: 'IN',
+        },
         contactPoint: {
           '@type': 'ContactPoint',
+          telephone: '+91-9935259374',
+          email: 'SAMSHERMAURYA9935@GMAIL.COM',
           contactType: 'customer support',
           areaServed: 'IN',
           availableLanguage: ['Hindi', 'English'],
@@ -139,10 +150,10 @@ export default function RootLayout({
         mainEntity: [
           {
             '@type': 'Question',
-            name: 'What is SW Tech Solution YouTube AI Auto-Reply?',
+            name: 'What is SW OmniVerse?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'SW Tech Solution is an AI-powered SaaS tool that automatically replies to YouTube comments, tags viewers with @mentions, promotes app download links, and deletes toxic comments 24/7 using Google Gemma 4 31B AI.',
+              text: 'SW OmniVerse is a software and mobile application development company that also builds AI-powered SaaS tools to automatically reply to YouTube comments, tag viewers with @mentions, promote app download links, and delete toxic comments 24/7.',
             },
           },
           {

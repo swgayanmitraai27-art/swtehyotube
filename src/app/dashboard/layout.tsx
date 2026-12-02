@@ -18,7 +18,7 @@ export default function DashboardLayout({
       <div className="min-h-screen bg-zinc-950 flex items-center justify-center">
         <div className="flex flex-col items-center gap-3">
           <div className="w-10 h-10 border-4 border-rose-500/20 border-t-rose-500 rounded-full animate-spin" />
-          <p className="text-xs text-zinc-400 font-medium">Loading SW Tech Creator Studio...</p>
+          <p className="text-xs text-zinc-400 font-medium">Loading SW OmniVerse Creator Studio...</p>
         </div>
       </div>
     );

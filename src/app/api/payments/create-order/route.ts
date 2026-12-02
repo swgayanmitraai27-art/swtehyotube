@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     const directAmount = Number(body.amount || body.price || 0);
 
     let amount = 49900; // Default ₹499 in paise
-    let description = '🟢 Starter Plan (₹499/Month) - SW Tech Solution';
+    let description = '🟢 Starter Plan (₹499/Month) - SW OmniVerse';
     let creditsToAdd = 1200;
     let purchaseType = 'subscription';
     let bonusCoins = 0;
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
       // Direct custom amount from Esports / Gaming App / Wallet Deposit
       amount = Math.round(directAmount * 100);
       bonusCoins = Math.round(directAmount * 0.5); // 50% Bonus
-      description = `Wallet Deposit ₹${directAmount} (+₹${bonusCoins} Bonus) - SW Tech`;
+      description = `Wallet Deposit ₹${directAmount} (+₹${bonusCoins} Bonus) - SW OmniVerse`;
       creditsToAdd = directAmount;
       purchaseType = 'wallet_deposit';
     } else if (planId) {
@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
       const pack = CREDIT_PACKS.find((p) => p.id === packId);
       if (pack) {
         amount = pack.price * 100;
-        description = `${pack.name} (₹${pack.price}) - SW Tech Solution`;
+        description = `${pack.name} (₹${pack.price}) - SW OmniVerse`;
         creditsToAdd = pack.credits;
         purchaseType = 'credits';
       }

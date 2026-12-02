@@ -263,7 +263,7 @@ export default function PersonaSettings() {
               value={settings.creatorName}
               onChange={(e) => setSettings({ ...settings, creatorName: e.target.value })}
               className="w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-rose-500"
-              placeholder="e.g. Aman / Rohit / SW Tech"
+              placeholder="e.g. Aman / Rohit / SW OmniVerse"
             />
           </div>
 

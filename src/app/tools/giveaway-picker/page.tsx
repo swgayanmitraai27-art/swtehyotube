@@ -190,7 +190,7 @@ export default function GiveawayPickerPage() {
 
   const copyWinnerProof = () => {
     if (!winner || !videoData) return;
-    const text = `🏆 Giveaway Winner Picked with SW Tech Giveaway Picker!\n\nWinner: ${winner.author}\nComment: "${winner.text}"\nVideo: ${videoData.title}\nTotal Eligible Entries: ${eligibleComments.length}\nDate: ${new Date().toLocaleDateString()}\nVerified by https://swgayanbhumi.in/tools/giveaway-picker`;
+    const text = `🏆 Giveaway Winner Picked with SW OmniVerse Giveaway Picker!\n\nWinner: ${winner.author}\nComment: "${winner.text}"\nVideo: ${videoData.title}\nTotal Eligible Entries: ${eligibleComments.length}\nDate: ${new Date().toLocaleDateString()}\nVerified by https://swgayanbhumi.in/tools/giveaway-picker`;
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 3000);

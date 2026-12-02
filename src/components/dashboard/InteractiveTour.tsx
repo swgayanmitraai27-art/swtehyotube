@@ -53,7 +53,7 @@ export function InteractiveTour() {
   const steps: TourStep[] = [
     {
       id: 1,
-      title: 'Welcome to SW Tech YouTube Studio! 👋',
+      title: 'Welcome to SW OmniVerse Studio! 👋',
       subtitle: 'Aapka AI-Powered Auto-Reply & Channel Growth Partner',
       badge: 'Step 1 of 5 • Introduction',
       icon: Rocket,
@@ -137,7 +137,7 @@ export function InteractiveTour() {
       tips: [
         'AI Playground: Kisi bhi custom prompt ya comment par AI reply test karein',
         'Free Tools: Giveaway Winner Picker, CSV Export & Spam Audit tools use karein',
-        'Direct Founder Call: Kisi bhi problem ke liye WhatsApp Live Setup (+91 8303994616)'
+        'Direct Founder Call: Kisi bhi problem ke liye WhatsApp Live Setup (+91-9935259374)'
       ]
     }
   ];

@@ -26,7 +26,7 @@ export default function ConnectPage() {
 
         <h1 className="text-2xl font-extrabold text-white mb-2">Connect Your YouTube Channel</h1>
         <p className="text-xs text-zinc-400 mb-8 leading-relaxed">
-          Allow SW Tech AutoReply to read your video comments and post intelligent Hinglish AI replies on your behalf.
+          Allow SW OmniVerse to read your video comments and post intelligent Hinglish AI replies on your behalf.
         </p>
 
         {!user ? (

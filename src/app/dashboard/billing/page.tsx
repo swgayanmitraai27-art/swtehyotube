@@ -228,29 +228,29 @@ export default function BillingPage() {
             </div>
             <div className="flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              Direct Founder Phone & WhatsApp Setup (+91 8303994616)
+              Direct Founder Phone &amp; WhatsApp Setup (+91-9935259374)
             </div>
           </div>
         </div>
 
         <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto">
           <a
-            href={`https://wa.me/918303994616?text=${encodeURIComponent(
-              `Namaste SW Tech Team! Mujhe Custom DFY Enterprise Plan ("Let's Talk") ke bare me discuss karna hai. Channel: ${profile?.channelTitle || 'My Channel'}`
+            href={`https://wa.me/919935259374?text=${encodeURIComponent(
+              `Namaste SW OmniVerse Team! Mujhe Custom DFY Enterprise Plan ("Let's Talk") ke bare me discuss karna hai. Channel: ${profile?.channelTitle || 'My Channel'}`
             )}`}
             target="_blank"
             rel="noopener noreferrer"
             className="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-bold transition-all shadow-lg shadow-emerald-950/60 flex items-center justify-center gap-2"
           >
             <MessageSquare className="w-4 h-4" />
-            <span>Chat on WhatsApp (+91 8303994616)</span>
+            <span>Chat on WhatsApp (+91-9935259374)</span>
           </a>
           <a
-            href="tel:+918303994616"
+            href="tel:+919935259374"
             className="px-6 py-3 rounded-2xl bg-zinc-800/80 hover:bg-zinc-700/80 border border-zinc-700 text-zinc-200 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-2"
           >
             <PhoneCall className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Direct Call: 8303994616</span>
+            <span>Direct Call: +91-9935259374</span>
           </a>
         </div>
       </div>
@@ -272,8 +272,8 @@ export default function BillingPage() {
 
         {profile?.plan && profile?.plan !== 'free' ? (
           <a
-            href={`https://wa.me/918303994616?text=${encodeURIComponent(
-              `Namaste SW Tech Team! Main paid member hoon (${profile?.plan} plan). Mujhe apna 5-Minute Live Video Setup Call schedule karna hai. Channel: ${profile?.channelTitle || 'My Channel'}`
+            href={`https://wa.me/919935259374?text=${encodeURIComponent(
+              `Namaste SW OmniVerse Team! Main paid member hoon (${profile?.plan} plan). Mujhe apna 5-Minute Live Video Setup Call schedule karna hai. Channel: ${profile?.channelTitle || 'My Channel'}`
             )}`}
             target="_blank"
             rel="noopener noreferrer"

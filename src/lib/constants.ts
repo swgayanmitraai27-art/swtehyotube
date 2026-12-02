@@ -1,5 +1,17 @@
 import { CreatorPersonaConfig } from '@/types';
 
+export const COMPANY_INFO = {
+  name: 'SW OmniVerse',
+  description: 'SW OmniVerse is a software and mobile application development company.',
+  address: '85, AMA DARVESHPUR, RAMNAGAR, AMBEDKAR NAGAR, UTTAR PRADESH - 224181, India',
+  phone: '+91-9935259374',
+  phoneHref: 'tel:+919935259374',
+  whatsappNumber: '919935259374',
+  email: 'SAMSHERMAURYA9935@GMAIL.COM',
+  emailHref: 'mailto:SAMSHERMAURYA9935@GMAIL.COM',
+  website: 'https://swgayanbhumi.in',
+} as const;
+
 export const YOUTUBE_QUOTA_COSTS = {
   READ_COMMENT_THREAD: 1,
   POST_REPLY: 50,
@@ -13,7 +25,7 @@ export const DEFAULT_CREATOR_PERSONA: CreatorPersonaConfig = {
   languageMode: 'hinglish',
   toneStyle: 'pro_mentor',
   personaBio: 'Energetic Indian Creator who loves helping audience grow, values genuine feedback, and speaks in natural relatable Hinglish.',
-  customSignature: '— SW Tech Solution Team ❤️',
+  customSignature: '— SW OmniVerse Team ❤️',
   appDownloadLink: '',
   courseOrWebsiteLink: '',
   callToAction: 'Video pasand aayi toh like and share karna mat bhoolna!',
@@ -155,7 +167,7 @@ export const CUSTOM_ENTERPRISE_PLAN = {
   features: [
     'Unlimited / Custom Monthly AI Reply Volume (10k - 5,00,000+)',
     'Full Done-For-You (DFY) layout with dedicated server nodes',
-    'Direct Phone & WhatsApp Setup (Founder: +91 8303994616 📞)',
+    'Direct Phone & WhatsApp Setup (Founder: +91-9935259374 📞)',
     '1-on-1 VIP Screen Share Setup & Google Cloud Architecture',
     'Unlimited Multi-Channel Support & MCN Linking',
     'Dedicated High-Speed Gemma 4 31B AI Cloud Instance',

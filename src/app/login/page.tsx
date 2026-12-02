@@ -79,7 +79,7 @@ export default function LoginPage() {
           <Youtube className="w-5 h-5 text-white fill-white" />
         </div>
         <span className="font-bold text-xl text-white tracking-tight">
-          SW Tech <span className="text-rose-500 font-extrabold">AutoReply</span>
+          SW <span className="text-rose-500 font-extrabold">OmniVerse</span>
         </span>
       </Link>
 

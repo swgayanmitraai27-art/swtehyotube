@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import AIPlayground from '@/components/dashboard/AIPlayground';
 import Link from 'next/link';
 import { Youtube, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
@@ -57,21 +58,7 @@ export default function PublicPlaygroundPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-900 bg-zinc-950 py-8 px-4 text-xs text-zinc-400 mt-auto text-center">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 justify-center">
-            <div className="w-6 h-6 rounded-md bg-rose-600 flex items-center justify-center">
-              <Youtube className="w-3.5 h-3.5 text-white fill-white" />
-            </div>
-            <span className="font-bold text-white">SW Tech Solution</span>
-          </div>
-          <div className="flex items-center gap-6 justify-center">
-            <Link href="/privacy" className="hover:text-rose-400 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-rose-400 transition-colors">Terms of Service</Link>
-          </div>
-          <p>© {new Date().getFullYear()} SW Tech Solution • Powered by Google Gemma 4 31B AI</p>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

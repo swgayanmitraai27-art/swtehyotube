@@ -183,7 +183,7 @@ export default function CommentAuditPage() {
           },
           {
             title: 'Clean & Protect Against Scam Bot Links',
-            desc: toxPct > 0 ? `Detected ${toxicCount} spam/bot comments on this video. Enable SW Tech Toxic Cleaner to auto-delete them.` : 'No critical spam detected currently. Keep Auto-Pilot active to prevent future bot raids.',
+            desc: toxPct > 0 ? `Detected ${toxicCount} spam/bot comments on this video. Enable SW OmniVerse Toxic Cleaner to auto-delete them.` : 'No critical spam detected currently. Keep Auto-Pilot active to prevent future bot raids.',
             impact: toxPct > 0 ? 'Critical' : 'Medium',
           },
         ],
@@ -372,7 +372,7 @@ export default function CommentAuditPage() {
 
                 <div className="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-[11px] mt-4 flex items-center gap-2">
                   <ShieldAlert className="w-4 h-4 shrink-0" />
-                  <span>SW Tech Toxic Cleaner deletes bad comments automatically.</span>
+                  <span>SW OmniVerse Toxic Cleaner deletes bad comments automatically.</span>
                 </div>
               </div>
 
@@ -465,7 +465,7 @@ export default function CommentAuditPage() {
               <div className="mt-8 pt-6 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div>
                   <h5 className="text-sm font-bold text-white">Fix all comment issues automatically 24/7</h5>
-                  <p className="text-xs text-zinc-400">Join top creators using SW Tech AutoReply & Toxic Cleaner.</p>
+                  <p className="text-xs text-zinc-400">Join top creators using SW OmniVerse AI AutoReply &amp; Toxic Cleaner.</p>
                 </div>
                 <Link
                   href="/dashboard"

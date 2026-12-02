@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import { Gift, FileSpreadsheet, ShieldAlert, Sparkles, ArrowRight, CheckCircle2, Zap, Trophy, Download, BarChart3, HelpCircle } from 'lucide-react';
 
 export default function ToolsHubPage() {
@@ -147,6 +148,7 @@ export default function ToolsHubPage() {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

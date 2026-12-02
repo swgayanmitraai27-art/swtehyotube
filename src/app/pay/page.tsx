@@ -58,7 +58,7 @@ function PaymentContent() {
         body: JSON.stringify({
           userId,
           amount: currentAmount,
-          name: isSkillWinner ? 'SkillWinner Player' : 'SW Tech Customer',
+          name: isSkillWinner ? 'SkillWinner Player' : 'SW OmniVerse Customer',
         }),
       });
 
@@ -72,7 +72,7 @@ function PaymentContent() {
         key: data.keyId,
         amount: data.amount,
         currency: data.currency,
-        name: isSkillWinner ? 'SkillWinner Esports' : 'SW Tech Solution',
+        name: isSkillWinner ? 'SkillWinner Esports' : 'SW OmniVerse',
         description: data.description || `Add ₹${currentAmount} to Wallet`,
         order_id: data.orderId,
         image: isSkillWinner ? 'https://swgayanbhumi.in/logo.png' : 'https://swgayanbhumi.in/logo.png',
@@ -228,7 +228,7 @@ function PaymentContent() {
                 </span>
               </div>
               <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Powered by SW Tech Solution
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> Powered by SW OmniVerse
               </p>
             </div>
           </div>

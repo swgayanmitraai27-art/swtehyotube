@@ -79,7 +79,7 @@ export default function RazorpayModal({ isOpen, onClose, selectedPlanId = 'growt
         key: orderData.keyId,
         amount: orderData.amount,
         currency: orderData.currency || 'INR',
-        name: 'SW Tech Solution',
+        name: 'SW OmniVerse',
         description: orderData.description,
         order_id: orderData.orderId,
         prefill: {
@@ -170,8 +170,8 @@ export default function RazorpayModal({ isOpen, onClose, selectedPlanId = 'growt
               </p>
 
               <a
-                href={`https://wa.me/918303994616?text=${encodeURIComponent(
-                  `🎉 Namaste SW Tech Team! Maine plan purchase kiya hai (${user.displayName || 'Creator'}). Mujhe apna 1-on-1 WhatsApp Video Setup Call schedule karna hai!`
+                href={`https://wa.me/919935259374?text=${encodeURIComponent(
+                  `🎉 Namaste SW OmniVerse Team! Maine plan purchase kiya hai (${user.displayName || 'Creator'}). Mujhe apna 1-on-1 WhatsApp Video Setup Call schedule karna hai!`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -379,15 +379,15 @@ export default function RazorpayModal({ isOpen, onClose, selectedPlanId = 'growt
                 Unlimited AI Replies, Dedicated High-Speed Server Node aur Full DFY Layout ke liye founder se direct baat karein.
               </p>
               <a
-                href={`https://wa.me/918303994616?text=${encodeURIComponent(
-                  'Namaste SW Tech Team! Mujhe Custom Enterprise / DFY Plan (Let\'s Talk) ke bare me baat karni hai.'
+                href={`https://wa.me/919935259374?text=${encodeURIComponent(
+                  'Namaste SW OmniVerse Team! Mujhe Custom Enterprise / DFY Plan (Let\'s Talk) ke bare me baat karni hai.'
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md"
               >
                 <MessageSquare className="w-3.5 h-3.5" />
-                <span>Chat with Founder on WhatsApp (+91 8303994616)</span>
+                <span>Chat with Founder on WhatsApp (+91-9935259374)</span>
               </a>
             </div>
 

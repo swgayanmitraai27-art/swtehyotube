@@ -1,11 +1,13 @@
 import React from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
-import { ShieldCheck, Lock, Eye, FileText, ArrowLeft, Server, Database, Sparkles, UserX, Trash2, Mail, Cookie, RefreshCw } from 'lucide-react';
+import Footer from '@/components/Footer';
+import { COMPANY_INFO } from '@/lib/constants';
+import { ShieldCheck, Lock, FileText, ArrowLeft, Server, UserX, Trash2, Cookie, RefreshCw } from 'lucide-react';
 
 export const metadata = {
-  title: 'Privacy Policy | SW Tech AutoReply (SW Gyanbhumi)',
-  description: 'Privacy Policy and Google User Data policy compliance for SW Tech YouTube AutoReply.',
+  title: 'Privacy Policy | SW OmniVerse',
+  description: 'Privacy Policy and Google User Data policy compliance for SW OmniVerse.',
 };
 
 export default function PrivacyPolicyPage() {
@@ -28,7 +30,7 @@ export default function PrivacyPolicyPage() {
             </div>
             <div>
               <h1 className="text-2xl sm:text-3xl font-black text-white">Privacy Policy</h1>
-              <p className="text-xs text-zinc-400 mt-0.5">Last Updated: September 22, 2026 • SW Tech Solution (swgayanbhumi.in)</p>
+              <p className="text-xs text-zinc-400 mt-0.5">Last Updated: December 2, 2026 • {COMPANY_INFO.name} (swgayanbhumi.in)</p>
             </div>
           </div>
 
@@ -40,7 +42,7 @@ export default function PrivacyPolicyPage() {
                 1. YouTube API Services &amp; Google Privacy Policy
               </h2>
               <p className="text-xs text-zinc-200 leading-relaxed mb-2">
-                <strong>SW Tech AutoReply uses YouTube API Services.</strong> By accessing or using our application, you agree to be bound by the{' '}
+                <strong>SW OmniVerse uses YouTube API Services.</strong> By accessing or using our application, you agree to be bound by the{' '}
                 <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" className="text-rose-400 underline font-bold">
                   YouTube Terms of Service
                 </a>{' '}
@@ -66,8 +68,8 @@ export default function PrivacyPolicyPage() {
             <section>
               <h2 className="text-lg font-bold text-white mb-2">2. Introduction &amp; Overview</h2>
               <p>
-                Welcome to <strong>SW Tech AutoReply</strong> (&quot;we,&quot; &quot;our,&quot; &quot;us,&quot; or &quot;Application&quot;), operated by <strong>SW Tech Solution</strong> at <Link href="https://swgayanbhumi.in" className="text-rose-400 underline">swgayanbhumi.in</Link>. 
-                SW Tech AutoReply is an AI-powered YouTube comment management, sentiment analysis, and creator community engagement platform designed to help YouTube creators respond intelligently to their video comments.
+                Welcome to <strong>SW OmniVerse</strong> (&quot;we,&quot; &quot;our,&quot; &quot;us,&quot; or &quot;Company&quot;), operated by <strong>SW OmniVerse</strong> at <Link href="https://swgayanbhumi.in" className="text-rose-400 underline">swgayanbhumi.in</Link>. 
+                {COMPANY_INFO.description} Our platform provides web software, mobile applications, and AI-powered YouTube comment management, sentiment analysis, and community engagement tools.
               </p>
               <p>
                 We are committed to protecting your privacy and handling Google and YouTube user data with the highest standards of security, transparency, and compliance. This Privacy Policy details the types of data we collect, how it is used, how it is stored, how device cookies are used, and <strong>with whom Google user data is shared, transferred, or disclosed</strong>.
@@ -218,7 +220,7 @@ export default function PrivacyPolicyPage() {
                 8. Google API Services User Data Policy Compliance &amp; Limited Use
               </h2>
               <p className="text-xs text-zinc-200 leading-relaxed">
-                <strong>SW Tech AutoReply&apos;s use and transfer to any other app of information received from Google APIs will adhere to the <Link href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" className="text-rose-400 underline font-semibold">Google API Services User Data Policy</Link>, including the Limited Use requirements.</strong>
+                <strong>SW OmniVerse&apos;s use and transfer to any other app of information received from Google APIs will adhere to the <Link href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" className="text-rose-400 underline font-semibold">Google API Services User Data Policy</Link>, including the Limited Use requirements.</strong>
               </p>
             </section>
 
@@ -251,7 +253,7 @@ export default function PrivacyPolicyPage() {
                     A. How to Revoke Google Account Access
                   </h3>
                   <p className="text-xs text-zinc-300 leading-relaxed mb-2">
-                    You can instantly revoke SW Tech AutoReply&apos;s access to your YouTube and Google account at any time via the official Google Security Settings page:
+                    You can instantly revoke SW OmniVerse&apos;s access to your YouTube and Google account at any time via the official Google Security Settings page:
                   </p>
                   <a
                     href="https://myaccount.google.com/connections?filters=3,4&hl=en"
@@ -262,7 +264,7 @@ export default function PrivacyPolicyPage() {
                     https://myaccount.google.com/connections?filters=3,4&amp;hl=en
                   </a>
                   <p className="text-[11px] text-zinc-400 mt-2">
-                    Alternatively, visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" className="text-rose-400 underline">https://myaccount.google.com/permissions</a>, locate &quot;SW Tech AutoReply&quot; (or &quot;samsher&quot;), and click &quot;Remove Access&quot;.
+                    Alternatively, visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" className="text-rose-400 underline">https://myaccount.google.com/permissions</a>, locate &quot;SW OmniVerse&quot;, and click &quot;Remove Access&quot;.
                   </p>
                 </div>
 
@@ -275,7 +277,7 @@ export default function PrivacyPolicyPage() {
                     To request complete and permanent deletion of your stored credentials, profile data, cached comments, and settings:
                   </p>
                   <ol className="list-decimal pl-4 space-y-1 text-xs text-zinc-300">
-                    <li>Send an email to <strong className="text-white">swgayanmitraai27@gmail.com</strong> with the subject line <em>&quot;Data Deletion Request&quot;</em> and your channel name.</li>
+                    <li>Send an email to <strong className="text-white">{COMPANY_INFO.email}</strong> with the subject line <em>&quot;Data Deletion Request&quot;</em> and your account or channel name.</li>
                     <li>Our security team will immediately verify the request and permanently delete all tokens, database records, and logs from Firebase within <strong>48 hours</strong>.</li>
                     <li>A confirmation email will be sent upon full deletion completion.</li>
                   </ol>
@@ -286,22 +288,21 @@ export default function PrivacyPolicyPage() {
             {/* 11. Contact Information */}
             <section>
               <h2 className="text-lg font-bold text-white mb-2">11. Contact Information</h2>
-              <p>If you have any questions, concerns, or inquiries regarding this Privacy Policy or our YouTube API data practices, please reach out to us:</p>
-              <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 text-xs space-y-1 mt-2">
-                <p><strong className="text-white">Application Name:</strong> SW Tech AutoReply (API Client: samsher / SW Tech Solution)</p>
+              <p>If you have any questions, concerns, or inquiries regarding this Privacy Policy or our data practices, please reach out to us:</p>
+              <div className="p-5 rounded-2xl bg-zinc-950 border border-zinc-800 text-xs space-y-1.5 mt-2">
+                <p><strong className="text-white">Company Name:</strong> {COMPANY_INFO.name}</p>
+                <p><strong className="text-white">Business Description:</strong> {COMPANY_INFO.description}</p>
+                <p><strong className="text-white">Registered Address:</strong> {COMPANY_INFO.address}</p>
                 <p><strong className="text-white">Official Website:</strong> <Link href="https://swgayanbhumi.in" className="text-rose-400">https://swgayanbhumi.in</Link></p>
-                <p><strong className="text-white">Privacy &amp; Support Email:</strong> <a href="mailto:swgayanmitraai27@gmail.com" className="text-rose-400">swgayanmitraai27@gmail.com</a></p>
-                <p><strong className="text-white">WhatsApp Support:</strong> +91 8303994616</p>
-                <p><strong className="text-white">Owner / Developer:</strong> Aditya &amp; SW Tech Team</p>
+                <p><strong className="text-white">Privacy &amp; Support Email:</strong> <a href={COMPANY_INFO.emailHref} className="text-rose-400">{COMPANY_INFO.email}</a></p>
+                <p><strong className="text-white">Phone:</strong> <a href={COMPANY_INFO.phoneHref} className="text-rose-400">{COMPANY_INFO.phone}</a></p>
               </div>
             </section>
           </div>
         </div>
       </main>
 
-      <footer className="border-t border-zinc-900 bg-zinc-950 py-6 text-center text-xs text-zinc-500">
-        © {new Date().getFullYear()} SW Tech Solution. All rights reserved. • <Link href="/privacy" className="hover:text-zinc-300">Privacy Policy</Link> • <Link href="/terms" className="hover:text-zinc-300">Terms of Service</Link>
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -348,13 +348,13 @@ export function SetupGuideModal({ isOpen, onClose, onOpenConnect }: SetupGuideMo
         {/* Footer */}
         <div className="pt-3 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
           <a
-            href="https://wa.me/918303994616?text=Hi%20SW%20Tech!%20I%20need%20help%20connecting%20my%20YouTube%20Channel%20in%20Google%20Cloud."
+            href="https://wa.me/919935259374?text=Hi%20SW%20OmniVerse!%20I%20need%20help%20connecting%20my%20YouTube%20Channel%20in%20Google%20Cloud."
             target="_blank"
             rel="noopener noreferrer"
             className="text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5"
           >
             <PhoneCall className="w-3.5 h-3.5" />
-            WhatsApp Support: +91 8303994616
+            WhatsApp Support: +91-9935259374
           </a>
 
           <div className="flex items-center gap-2 w-full sm:w-auto justify-end">

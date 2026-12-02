@@ -23,28 +23,33 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
             <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shadow-lg shadow-rose-600/10 group-hover:scale-105 transition-transform overflow-hidden shrink-0">
-              <img src="/logo.png" alt="SW Reply Logo" className="w-full h-full object-cover" />
+              <img src="/logo.png" alt="SW OmniVerse Logo" className="w-full h-full object-cover" />
             </div>
             <div>
               <span className="font-bold text-lg text-white tracking-tight flex items-center gap-1.5">
-                SW Tech <span className="text-rose-500 font-extrabold">AutoReply</span>
+                SW <span className="text-rose-500 font-extrabold">OmniVerse</span>
               </span>
-              <span className="text-[10px] text-zinc-400 block -mt-1">Powered by Google Gemma 4 31B AI</span>
+              <span className="text-[10px] text-zinc-400 block -mt-1">Software &amp; Mobile App Development</span>
             </div>
           </Link>
 
           {/* Center Links */}
           <div className="hidden md:flex items-center gap-6 text-sm text-zinc-400">
+            <Link href="/about" className="hover:text-white transition-colors font-medium">
+              About Us
+            </Link>
+            <Link href="/contact" className="hover:text-white transition-colors font-medium">
+              Contact Us
+            </Link>
             <Link href="/playground" className="text-rose-400 hover:text-rose-300 font-semibold flex items-center gap-1 transition-colors">
               <Sparkles className="w-3.5 h-3.5" />
-              AI Playground (Live Demo)
+              AI Playground
             </Link>
             <Link href="/tools" className="text-zinc-300 hover:text-white font-medium flex items-center gap-1 transition-colors">
               <span className="text-xs bg-rose-500/20 text-rose-300 px-1.5 py-0.5 rounded font-bold">FREE</span>
               Creator Tools
             </Link>
-            <Link href="/#pricing" className="hover:text-white transition-colors">Pricing (₹499/mo)</Link>
-            <Link href="/#faq" className="hover:text-white transition-colors">FAQ</Link>
+            <Link href="/#pricing" className="hover:text-white transition-colors">Pricing</Link>
           </div>
 
           {/* Right CTA */}

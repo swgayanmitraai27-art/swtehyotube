@@ -1,8 +1,9 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 import { useAuth } from '@/context/AuthContext';
 import RazorpayModal from '@/components/dashboard/RazorpayModal';
 import AIPlayground from '@/components/dashboard/AIPlayground';
@@ -25,9 +26,12 @@ import {
   Compass,
   Check,
   PhoneCall,
-  MessageSquare
+  MessageSquare,
+  Building2,
+  Smartphone,
+  Code2
 } from 'lucide-react';
-import { INDIAN_TIER_PLANS } from '@/lib/constants';
+import { INDIAN_TIER_PLANS, COMPANY_INFO } from '@/lib/constants';
 import { BillingCycle } from '@/types';
 
 export default function LandingView() {
@@ -84,9 +88,9 @@ export default function LandingView() {
         </h1>
 
         <p className="mt-6 text-base sm:text-lg text-zinc-400 max-w-3xl mx-auto leading-relaxed">
-          The next-generation <strong>Google AI Thinking Model</strong> that deeply analyzes your 
-          <strong> Video Title</strong>, <strong>Video Description</strong>, and <strong>Channel Persona</strong> before crafting 
-          hyper-relevant, high-converting replies in English & 140+ global languages that sound 100% like you.
+          <strong className="text-white">{COMPANY_INFO.name}</strong> — {COMPANY_INFO.description} Built with the next-generation <strong>Google AI Thinking Model</strong> that analyzes your 
+          <strong> Video Title</strong>, <strong>Video Description</strong>, and <strong>Channel Persona</strong> to craft 
+          hyper-relevant replies in English &amp; 140+ global languages.
         </p>
 
         {/* CTAs */}
@@ -125,6 +129,60 @@ export default function LandingView() {
         {/* Interactive Live AI Playground on Homepage */}
         <div id="playground" className="mt-14 text-left">
           <AIPlayground />
+        </div>
+      </section>
+
+      {/* About Us / Company Overview Section */}
+      <section id="about" className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full border-t border-zinc-900">
+        <div className="rounded-3xl bg-zinc-900/60 border border-zinc-800 p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center shadow-2xl">
+          <div className="lg:col-span-2 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-semibold">
+              <Building2 className="w-3.5 h-3.5" />
+              About {COMPANY_INFO.name}
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-black text-white">
+              {COMPANY_INFO.description}
+            </h2>
+            <p className="text-sm text-zinc-300 leading-relaxed">
+              At <strong className="text-white">{COMPANY_INFO.name}</strong>, we design and build mobile applications, cloud-native web platforms, and AI-powered creator automation tools. From Android apps to enterprise SaaS dashboards, our engineering team delivers reliable, secure, and user-friendly digital products.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/about"
+                className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+              >
+                Read More About Us
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/contact"
+                className="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-semibold transition-colors"
+              >
+                Contact Us
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 text-xs">
+            <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center shrink-0">
+                <Smartphone className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-bold text-white">Mobile App Development</p>
+                <p className="text-zinc-400 text-[11px]">Android &amp; cross-platform mobile applications</p>
+              </div>
+            </div>
+            <div className="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center shrink-0">
+                <Code2 className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-bold text-white">Custom Software &amp; SaaS</p>
+                <p className="text-zinc-400 text-[11px]">Web platforms, APIs &amp; AI automation systems</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -436,10 +494,10 @@ export default function LandingView() {
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-bold mb-2">
                 <Sparkles className="w-3.5 h-3.5 text-rose-400" />
-                SW Tech vs. Competitors (Value Matrix)
+                SW OmniVerse vs. Competitors (Value Matrix)
               </div>
               <h3 className="text-xl sm:text-2xl font-black text-white">
-                Side-by-Side Comparison: Why Indian Creators Switch to SW Tech
+                Side-by-Side Comparison: Why Indian Creators Switch to SW OmniVerse
               </h3>
               <p className="text-xs text-zinc-400 mt-1">
                 Relatable Hinglish/Hindi AI, 100% quota safety, and instant UPI checkout at the best pricing in India.
@@ -452,7 +510,7 @@ export default function LandingView() {
               <thead>
                 <tr className="border-b border-zinc-800 text-zinc-400 font-bold bg-zinc-950/60">
                   <th className="py-3.5 px-4 rounded-l-xl">Plan Tier</th>
-                  <th className="py-3.5 px-4 text-rose-400 font-extrabold">🚀 SW Tech AutoReply</th>
+                  <th className="py-3.5 px-4 text-rose-400 font-extrabold">🚀 SW OmniVerse</th>
                   <th className="py-3.5 px-4 text-zinc-400">Other Tools / Competitors</th>
                   <th className="py-3.5 px-4 text-emerald-400 font-extrabold rounded-r-xl">Your Super-Advantage</th>
                 </tr>
@@ -528,29 +586,29 @@ export default function LandingView() {
               </div>
               <div className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                Direct Phone & WhatsApp Founder Calling Support (+91 8303994616)
+                Direct Phone &amp; WhatsApp Founder Calling Support ({COMPANY_INFO.phone})
               </div>
             </div>
           </div>
 
           <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto">
             <a
-              href={`https://wa.me/918303994616?text=${encodeURIComponent(
-                'Namaste SW Tech Team! Mujhe Custom DFY Enterprise Plan ("Let\'s Talk") ke bare me baat karni hai. Please share custom quote and setup details.'
+              href={`https://wa.me/${COMPANY_INFO.whatsappNumber}?text=${encodeURIComponent(
+                'Namaste SW OmniVerse Team! Mujhe Custom DFY Enterprise Plan ("Let\'s Talk") ke bare me baat karni hai. Please share custom quote and setup details.'
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-extrabold text-xs shadow-xl shadow-emerald-950/60 transition-all flex items-center justify-center gap-2"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>Chat on WhatsApp (+91 8303994616)</span>
+              <span>Chat on WhatsApp ({COMPANY_INFO.phone})</span>
             </a>
             <a
-              href="tel:+918303994616"
+              href={COMPANY_INFO.phoneHref}
               className="px-6 py-3 rounded-xl bg-zinc-800/80 hover:bg-zinc-700/80 border border-zinc-700 text-zinc-200 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-2"
             >
               <PhoneCall className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Direct Call: 8303994616</span>
+              <span>Direct Call: {COMPANY_INFO.phone}</span>
             </a>
           </div>
         </div>
@@ -691,21 +749,7 @@ export default function LandingView() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-zinc-900 bg-zinc-950 py-10 px-4 text-xs text-zinc-400 mt-auto">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-rose-600 flex items-center justify-center">
-              <Youtube className="w-3.5 h-3.5 text-white fill-white" />
-            </div>
-            <span className="font-bold text-white">SW Tech Solution</span>
-          </div>
-          <div className="flex items-center gap-6">
-            <Link href="/privacy" className="hover:text-rose-400 transition-colors">Privacy Policy</Link>
-            <Link href="/terms" className="hover:text-rose-400 transition-colors">Terms of Service</Link>
-          </div>
-          <p>© {new Date().getFullYear()} SW Tech Solution • Powered by Google Gemma 4 31B AI</p>
-        </div>
-      </footer>
+      <Footer />
 
       {/* Razorpay Modal */}
       <RazorpayModal
