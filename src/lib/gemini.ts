@@ -437,3 +437,119 @@ Provide your response strictly in the following JSON format:
   };
 }
 
+export interface GeneratedVideoMetadata {
+  title: string;
+  description: string;
+  tags: string[];
+}
+
+/**
+ * Generate SEO-optimized YouTube Title, Caption/Description, and Tags for a scheduled video upload
+ */
+export async function generateVideoUploadMetadata(params: {
+  fileName: string;
+  dayNumber: number | null;
+  topicHint: string;
+  persona?: CreatorPersonaConfig;
+  isShort?: boolean;
+  language?: string;
+  extraInstructions?: string;
+  fixedFooter?: string;
+}): Promise<GeneratedVideoMetadata> {
+  const persona = params.persona || DEFAULT_CREATOR_PERSONA;
+  const cleanTopic = params.topicHint || params.fileName.replace(/\.[^.]+$/, '');
+  const langLabel = params.language || persona.languageMode || 'hinglish';
+  const dayLabel = params.dayNumber ? `Day ${params.dayNumber}` : '';
+  const footerParts = [
+    params.fixedFooter?.trim(),
+    persona.appDownloadLink ? `App Link: ${persona.appDownloadLink}` : '',
+    persona.courseOrWebsiteLink ? `Website / Course: ${persona.courseOrWebsiteLink}` : '',
+  ].filter(Boolean);
+
+  const prompt = `You are a top YouTube SEO & Content Strategist for the channel "${persona.channelName || 'Creator Channel'}" (Category: ${persona.category || 'general'}).
+Generate a high-CTR YouTube Title, engaging Caption/Description with hashtags, and SEO Tags for this upcoming scheduled video.
+
+VIDEO DETAILS:
+- File Name: ${params.fileName}
+- Day Number in Series: ${dayLabel || 'N/A'}
+- Topic / Hint: ${cleanTopic}
+- Format: ${params.isShort ? 'YouTube Short (vertical < 3 min video, include #Shorts)' : 'Standard YouTube Video'}
+- Language Style: ${langLabel}
+${params.extraInstructions ? `- Creator Extra Instructions: ${params.extraInstructions}` : ''}
+
+RULES:
+1. Title MUST be under 95 characters, catchy, natural, and click-worthy (if Day Number exists, naturally include "${dayLabel}" or weave the series hook cleanly).${params.isShort ? ' Include #Shorts at the end of the title if it fits under 95 chars.' : ''}
+2. Description/Caption MUST be engaging, written in ${langLabel}, include a strong opening hook, 2-3 short lines explaining what viewers will learn/enjoy, a call-to-action (like, share, subscribe), and 5-8 relevant hashtags at the bottom.
+3. Tags MUST be an array of 8-12 concise SEO keywords (no # symbol in tags).
+4. Respond ONLY with valid JSON in this exact structure:
+{
+  "title": "...",
+  "description": "...",
+  "tags": ["tag1", "tag2", "tag3"]
+}`;
+
+  if (apiKey) {
+    for (const model of GEMMA_MODELS) {
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.7,
+              maxOutputTokens: 1200,
+            },
+          }),
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          const parts = data.candidates?.[0]?.content?.parts || [];
+          const answerPart = parts.find((p: any) => !p.thought) || parts[parts.length - 1];
+          const rawText = answerPart?.text || '';
+          const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+          if (jsonMatch) {
+            const parsed = JSON.parse(jsonMatch[0]);
+            const generatedTitle = String(parsed.title || cleanTopic).trim().slice(0, 100);
+            const generatedDesc = [String(parsed.description || '').trim(), ...footerParts]
+              .filter(Boolean)
+              .join('\n\n')
+              .slice(0, 5000);
+            const generatedTags = Array.isArray(parsed.tags)
+              ? parsed.tags.map((t: any) => String(t).replace(/^#/, '').trim()).filter(Boolean).slice(0, 20)
+              : [];
+
+            return {
+              title: generatedTitle,
+              description: generatedDesc,
+              tags: generatedTags,
+            };
+          }
+        }
+      } catch (err) {
+        console.warn(`Video metadata AI error on ${model}:`, err);
+      }
+    }
+  }
+
+  // Fallback metadata if AI call fails
+  const baseTitle = [dayLabel, cleanTopic, params.isShort ? '#Shorts' : ''].filter(Boolean).join(' - ').slice(0, 100);
+  const fallbackDesc = [
+    `${dayLabel ? `${dayLabel}: ` : ''}${cleanTopic}`,
+    'Video pasand aaye toh Like, Share aur Subscribe zaroor karein!',
+    params.isShort ? '#Shorts #YouTubeShorts #Trending' : '#YouTube #Learning #Trending',
+    ...footerParts,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+
+  return {
+    title: baseTitle || 'New Video',
+    description: fallbackDesc.slice(0, 5000),
+    tags: [cleanTopic, persona.channelName || 'youtube', params.isShort ? 'shorts' : 'video'].filter(Boolean),
+  };
+}
+
+

@@ -29,6 +29,7 @@ export function getGoogleOAuthUrl(stateUserId: string, customId?: string, custom
     'https://www.googleapis.com/auth/userinfo.email',
     'https://www.googleapis.com/auth/youtube.readonly',
     'https://www.googleapis.com/auth/youtube.force-ssl', // Allows inserting comments & replies
+    'https://www.googleapis.com/auth/youtube.upload',    // Allows uploading & scheduling videos
   ];
 
   return oauth2Client.generateAuthUrl({
@@ -40,9 +41,9 @@ export function getGoogleOAuthUrl(stateUserId: string, customId?: string, custom
 }
 
 /**
- * Get authenticated YouTube API client for a specific user, refreshing tokens automatically
+ * Get configured OAuth2 client & stored scope for a user
  */
-export async function getAuthenticatedYouTubeClient(userId: string) {
+export async function getAuthenticatedOAuthClient(userId: string) {
   let persona: any = {};
   try {
     const personaDoc = await adminDb.collection('users').doc(userId).collection('settings').doc('persona').get();
@@ -88,7 +89,137 @@ export async function getAuthenticatedYouTubeClient(userId: string) {
       .set(updatedData, { merge: true });
   });
 
+  return { oauth2Client, scope: tokens.scope || '' };
+}
+
+/**
+ * Get authenticated YouTube API client for a specific user, refreshing tokens automatically
+ */
+export async function getAuthenticatedYouTubeClient(userId: string) {
+  const { oauth2Client } = await getAuthenticatedOAuthClient(userId);
   return google.youtube({ version: 'v3', auth: oauth2Client });
+}
+
+/**
+ * Check if the user has granted youtube.upload OAuth scope
+ */
+export async function hasYouTubeUploadScope(userId: string): Promise<{ connected: boolean; hasUploadScope: boolean }> {
+  try {
+    const tokenDoc = await adminDb.collection('users').doc(userId).collection('tokens').doc('youtube').get();
+    if (!tokenDoc.exists) {
+      return { connected: false, hasUploadScope: false };
+    }
+    const scope = String(tokenDoc.data()?.scope || '');
+    return {
+      connected: true,
+      hasUploadScope: scope.includes('youtube.upload'),
+    };
+  } catch {
+    return { connected: false, hasUploadScope: false };
+  }
+}
+
+export interface ResumableUploadInitParams {
+  userId: string;
+  fileSize: number;
+  mimeType: string;
+  title: string;
+  description: string;
+  tags?: string[];
+  categoryId?: string;
+  publishAt?: string;
+  privacyStatus?: 'private' | 'unlisted' | 'public';
+  madeForKids?: boolean;
+}
+
+/**
+ * Initialize a YouTube Resumable Upload session and return the session upload URL
+ */
+export async function initResumableYouTubeUpload(
+  params: ResumableUploadInitParams
+): Promise<{ success: boolean; uploadUrl?: string; code?: string; error?: string }> {
+  const { oauth2Client, scope } = await getAuthenticatedOAuthClient(params.userId);
+  if (!scope.includes('youtube.upload')) {
+    return {
+      success: false,
+      code: 'NEED_UPLOAD_SCOPE',
+      error: 'YouTube upload permission is missing. Please re-connect your channel to grant upload access.',
+    };
+  }
+
+  const accessTokenRes = await oauth2Client.getAccessToken();
+  const accessToken = accessTokenRes?.token;
+  if (!accessToken) {
+    return {
+      success: false,
+      code: 'TOKEN_REFRESH_FAILED',
+      error: 'Could not refresh Google access token. Please re-connect your channel.',
+    };
+  }
+
+  const hasFuturePublishAt =
+    Boolean(params.publishAt) && new Date(params.publishAt as string).getTime() > Date.now() + 60 * 1000;
+
+  const statusPayload: Record<string, any> = {
+    privacyStatus: hasFuturePublishAt ? 'private' : params.privacyStatus || 'private',
+    selfDeclaredMadeForKids: Boolean(params.madeForKids),
+  };
+
+  if (hasFuturePublishAt && params.publishAt) {
+    statusPayload.publishAt = new Date(params.publishAt).toISOString();
+  }
+
+  const metadataBody = {
+    snippet: {
+      title: params.title.slice(0, 100),
+      description: params.description.slice(0, 5000),
+      tags: (params.tags || []).slice(0, 25),
+      categoryId: params.categoryId || '27', // 27 = Education default
+    },
+    status: statusPayload,
+  };
+
+  const res = await fetch(
+    'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
+    {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json; charset=UTF-8',
+        'X-Upload-Content-Length': String(params.fileSize),
+        'X-Upload-Content-Type': params.mimeType || 'video/mp4',
+      },
+      body: JSON.stringify(metadataBody),
+    }
+  );
+
+  if (!res.ok) {
+    const errText = await res.text();
+    let parsedMsg = errText;
+    let reason = '';
+    try {
+      const errJson = JSON.parse(errText);
+      parsedMsg = errJson?.error?.message || errText;
+      reason = errJson?.error?.errors?.[0]?.reason || '';
+    } catch {
+      // Keep raw error text
+    }
+
+    if (reason === 'uploadLimitExceeded') {
+      return { success: false, code: 'UPLOAD_LIMIT_EXCEEDED', error: parsedMsg };
+    }
+    if (reason === 'quotaExceeded') {
+      return { success: false, code: 'QUOTA_EXCEEDED', error: parsedMsg };
+    }
+    return { success: false, error: parsedMsg || `YouTube upload init failed (${res.status})` };
+  }
+
+  const uploadUrl = res.headers.get('location');
+  if (!uploadUrl) {
+    return { success: false, error: 'YouTube did not return a resumable upload URL.' };
+  }
+
+  return { success: true, uploadUrl };
 }
 
 /**

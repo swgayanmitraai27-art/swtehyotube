@@ -12,7 +12,8 @@ import {
   Youtube, 
   Sparkles,
   Zap,
-  ExternalLink
+  ExternalLink,
+  CalendarClock
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
@@ -22,7 +23,8 @@ export default function Sidebar() {
 
   const navigation = [
     { name: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
-    { name: 'AI Playground', href: '/dashboard/playground', icon: Sparkles, badge: 'NEW' },
+    { name: 'Auto Video Scheduler', href: '/dashboard/scheduler', icon: CalendarClock, badge: 'NEW' },
+    { name: 'AI Playground', href: '/dashboard/playground', icon: Sparkles },
     { name: 'Live Comments', href: '/dashboard/comments', icon: MessageSquareReply, badge: 'Copilot' },
     { name: 'Auto-Pilot Rules', href: '/dashboard/auto-pilot', icon: Bot, badge: profile?.autoPilotEnabled ? 'ON' : 'OFF' },
     { name: 'AI Persona & Tone', href: '/dashboard/settings', icon: Sliders },

@@ -90,6 +90,9 @@ export default function PrivacyPolicyPage() {
                   <strong className="text-white"><code>https://www.googleapis.com/auth/youtube.readonly</code>:</strong> Used to view your channel metadata (channel title, channel ID, subscriber count, avatar) and retrieve incoming top-level comments and comment replies from your uploaded videos.
                 </li>
                 <li>
+                  <strong className="text-white"><code>https://www.googleapis.com/auth/youtube.upload</code>:</strong> Used strictly when you initiate video uploads or scheduled releases from the creator studio to upload your selected video files, titles, descriptions, and publish schedules directly to your YouTube channel.
+                </li>
+                <li>
                   <strong className="text-white"><code>userinfo.profile</code> &amp; <code>userinfo.email</code>:</strong> Used solely to authenticate your creator account session, verify your identity, and display your creator profile details in the studio dashboard.
                 </li>
               </ul>
